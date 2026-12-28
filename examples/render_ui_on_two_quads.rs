@@ -4,7 +4,7 @@ use std::f32::consts::PI;
 
 use bevy::{
     asset::uuid::Uuid,
-    color::palettes::css::{BLUE, GRAY, GREEN, RED},
+    color::palettes::css::{BLUE, GRAY, GREEN, PURPLE, RED},
     ecs::{lifecycle::HookContext, world::DeferredWorld},
     picking::pointer::PointerId,
     prelude::*,
@@ -60,17 +60,17 @@ impl HoverableButton {
                 TextColor::WHITE,
             ));
     }
-    fn on_over(pointer: On<Pointer<Over>>, mut colors: Query<&mut BackgroundColor>) {
-        colors.get_mut(pointer.event().entity).unwrap().0 = RED.into();
+    fn on_over(pointer: On<PointerOver>, mut colors: Query<&mut BackgroundColor>) {
+        colors.get_mut(pointer.entity).unwrap().0 = PURPLE.into();
     }
-    fn on_release(pointer: On<Pointer<Release>>, mut colors: Query<&mut BackgroundColor>) {
-        colors.get_mut(pointer.event().entity).unwrap().0 = RED.into();
+    fn on_release(pointer: On<PointerRelease>, mut colors: Query<&mut BackgroundColor>) {
+        colors.get_mut(pointer.entity).unwrap().0 = RED.into();
     }
-    fn on_out(pointer: On<Pointer<Out>>, mut colors: Query<&mut BackgroundColor>) {
-        colors.get_mut(pointer.event().entity).unwrap().0 = BLUE.into();
+    fn on_out(pointer: On<PointerOut>, mut colors: Query<&mut BackgroundColor>) {
+        colors.get_mut(pointer.entity).unwrap().0 = BLUE.into();
     }
-    fn on_click(pointer: On<Pointer<Press>>, mut query: Query<(&Self, &mut BackgroundColor)>) {
-        let (button, mut color) = query.get_mut(pointer.event().entity).unwrap();
+    fn on_click(pointer: On<PointerPress>, mut query: Query<(&Self, &mut BackgroundColor)>) {
+        let (button, mut color) = query.get_mut(pointer.entity).unwrap();
         *color = GREEN.into();
         info!("{}", button.on_click_message);
     }

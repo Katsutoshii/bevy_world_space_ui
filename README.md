@@ -70,6 +70,7 @@ See `examples` for a working demo.
 
 | bevy | bevy_world_space_ui  |
 | ---- | -------------------- |
+| 0.20 | 0.20.0               |
 | 0.19 | 0.19.0               |
 | 0.18 | 0.18.0               |
 | 0.17 | 0.2.0                |
